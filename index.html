@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>A Lenda de Cinzavale - ASCII RPG</title>
+    <style>
+        body {
+            background-color: #090909;
+            color: #d0d0d0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 15px;
+            line-height: 1.45;
+            max-width: 720px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 2px solid #555;
+            box-shadow: 0 0 20px rgba(0, 255, 100, 0.08);
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .titulo {
+            color: #33ff66;
+            font-weight: bold;
+        }
+        .npc {
+            color: #66ccff;
+            font-weight: bold;
+        }
+        .item {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        .perigo {
+            color: #ff4444;
+            font-weight: bold;
+        }
+        a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 1px 4px;
+        }
+        a:hover {
+            background-color: #ffcc00;
+            color: #090909;
+        }
+        /* Sistema de páginas em HTML/CSS puro */
+        .pagina {
+            display: none;
+        }
+        #inicio {
+            display: block;
+        }
+        .pagina:target {
+            display: block;
+        }
+        .pagina:target ~ #inicio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================================= -->
+    <!-- ATO 1: VILA DE CINZAVALE                                  -->
+    <!-- ========================================================= -->
+
+    <div id="taverna" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                     TAVERNA DO JAVALI CAOLHO                      |
++-------------------------------------------------------------------+</span>
+   _____         _         _____
+  /     \      _| |_      /     \
+ | [===] |    /  _  \    | [===] |
+ |_______|   |__(_)__|   |_______|
+
+O cheiro de sopa de raízes e madeira queimada enche o ar. No canto,
+um velho encapuzado mexe uma caneca de madeira. Perto do balcão,
+o taverneiro limpa uma jarra.
+
+O que você faz?
+
+  [ <a href="#npc-taverneiro">Conversar com o Taverneiro</a> ]
+  [ <a href="#npc-velho">Aproximar-se do Velho Encapuzado</a> ]
+  [ <a href="#vila">Voltar para a praça da vila</a> ]
+</pre>
+    </div>
+
+    <div id="npc-taverneiro" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                          TAVERNEIRO BROM                          |
++-------------------------------------------------------------------+</span>
+       .---.
+      /  _  \
+     | (o o) |
+      \  ~  /
+      /`---'\
+
+<span class="npc">BROM:</span> "Você não parece daqui, forasteiro. Se está indo para o
+Castelo de Obsidian, é bom saber de uma coisa: os guardas da ponte
+só deixam passar quem sabe a <span class="item">SENHA DOS CORVOS</span> ou quem tem força
+suficiente para derrubá-los."
+
+  [ <a href="#npc-taverneiro-2">Perguntar sobre a Senha dos Corvos</a> ]
+  [ <a href="#npc-taverneiro-3">Perguntar sobre o Rei Negro</a> ]
+  [ <a href="#taverna">Voltar para o salão da taverna</a> ]
+</pre>
+    </div>
+
+    <div id="npc-taverneiro-2" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                          TAVERNEIRO BROM                          |
++-------------------------------------------------------------------+</span>
+
+<span class="npc">BROM:</span> (abaixa a voz) "Ouvi um guarda bêbado resmungar ontem à
+noite. Ele disse que a senha é: <span class="item">'CINZAS DO TRONO'</span>. Se usar isso
+na ponte, vai economizar uma boa briga."
+
+<span class="item">[ANOTE: Você descobriu a senha -> CINZAS DO TRONO]</span>
+
+  [ <a href="#taverna">Agradecer e voltar para a taverna</a> ]
+</pre>
+    </div>
+
+    <div id="npc-taverneiro-3" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                          TAVERNEIRO BROM                          |
++-------------------------------------------------------------------+</span>
+
+<span class="npc">BROM:</span> "Rei Malakor nem sempre foi um monstro. Dizem que há vinte
+anos, quando a Rainha morreu, ele buscou um artefato nas Ruínas
+do Esquecimento para trazê-la de volta... mas o que voltou foi
+uma sombra que corrompeu a mente dele."
+
+  [ <a href="#npc-taverneiro-2">Perguntar sobre a Senha dos Corvos</a> ]
+  [ <a href="#taverna">Voltar para o salão da taverna</a> ]
+</pre>
+    </div>
+
+    <div id="npc-velho" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         O VELHO ENCAPUZADO                        |
++-------------------------------------------------------------------+</span>
+        /\
+       /  \
+      / .. \
+     /  __  \
+    /________\
+
+<span class="npc">VELHO:</span> "Os ventos trouxeram seu nome antes de você chegar, herói.
+O reino de Aethelgard está morrendo. Malakor mantém o Sol preso
+em um cristal no topo da Cidadela."
+
+  [ <a href="#npc-velho-dica">"Como posso derrotá-lo?"</a> ]
+  [ <a href="#npc-velho-presente">"Por que você não vai até lá?"</a> ]
+  [ <a href="#taverna">Afastar-se</a> ]
+</pre>
+    </div>
+
+    <div id="npc-velho-dica" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         O VELHO ENCAPUZADO                        |
++-------------------------------------------------------------------+</span>
+
+<span class="npc">VELHO:</span> "Espadas comuns se quebram na armadura dele. Você precisa
+de duas coisas se quiser o melhor final:
+  1. A <span class="item">ESPADA RÚNICA</span>, escondida nas Ruínas do Esquecimento.
+  2. O <span class="item">AMULETO DA LUZ</span>, guardado pelo Espírito da Floresta."
+
+  [ <a href="#npc-velho-presente">Fazer mais uma pergunta</a> ]
+  [ <a href="#taverna">Voltar para a taverna</a> ]
+</pre>
+    </div>
+
+    <div id="npc-velho-presente" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         O VELHO ENCAPUZADO                        |
++-------------------------------------------------------------------+</span>
+
+<span class="npc">VELHO:</span> "Minhas pernas já não sobem montanhas, e minha magia se foi
+na última guerra. Mas tome isto: um pedaço de pão duro e uma
+<span class="item">POÇÃO DE CURA</span>. Você vai precisar."
+
+<span class="item">[ITEM RECEBIDO: 1x Poção de Cura]</span>
+
+  [ <a href="#taverna">Agradecer e sair</a> ]
+</pre>
+    </div>
+
+    <div id="ferreiro" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         FORJA DO FERREIRO                         |
++-------------------------------------------------------------------+</span>
+       .   .
+     (  ) (  )      _______
+      )  (  (      /       \
+    [=========]   |  BIGORNA |
+       |   |       \_______/
+
+O calor da fornalha queima seu rosto. Um anão de braços largos
+bate em um pedaço de ferro incandescente.
+
+<span class="npc">THORIN:</span> "O que quer? Minhas armas são boas, mas não trabalho de
+graça para quem vai morrer na primeira curva."
+
+  [ <a href="#ferreiro-espada">Pedir uma espada melhor</a> ]
+  [ <a href="#ferreiro-runas">Perguntar sobre a Espada Rúnica</a> ]
+  [ <a href="#vila">Voltar para a praça da vila</a> ]
+</pre>
+    </div>
+
+    <div id="ferreiro-espada" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         FORJA DO FERREIRO                         |
++-------------------------------------------------------------------+</span>
+
+<span class="npc">THORIN:</span> "Não tenho ouro seu, mas tenho bom olho. Você vai enfrentar
+coisas piores que lobos lá fora. Pegue este <span class="item">ESCUDO DE CARVALHO</span>
+velho. Ele aguenta um golpe ou dois antes de rachar."
+
+<span class="item">[ITEM RECEBIDO: Escudo de Carvalho]</span>
+
+  [ <a href="#ferreiro-runas">Perguntar sobre a Espada Rúnica</a> ]
+  [ <a href="#vila">Voltar para a praça da vila</a> ]
+</pre>
+    </div>
+
+    <div id="ferreiro-runas" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         FORJA DO FERREIRO                         |
++-------------------------------------------------------------------+</span>
+
+<span class="npc">THORIN:</span> "A Espada Rúnica? Meu avô ajudou a forjá-la. Ela está nas
+Ruínas do Esquecimento, trancada por uma charada antiga. A
+resposta tem algo a ver com aquilo que <span class="item">tudo devora e nunca se farta</span>.
+Pense bem quando chegar lá!"
+
+  [ <a href="#vila">Agradecer e voltar para a praça</a> ]
+</pre>
+    </div>
+
+    <div id="vila" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         PRAÇA DE CINZAVALE                        |
++-------------------------------------------------------------------+</span>
+     /\            /\               /\
+    /  \   _____  /  \             /  \
+   | [] | /     \| [] |           | [] |
+   |____||_______|____|           |____|
+
+Você está no centro da vila. Uma fonte seca ocupa o meio da praça.
+A oeste fica a Taverna; a leste, a Forja do Ferreiro.
+
+Ao norte, duas estradas saem dos portões:
+  - Uma entra na <span class="titulo">Floresta Sombria</span>.
+  - A outra leva às <span class="titulo">Ruínas do Esquecimento</span>.
+  - Mais além, no topo da montanha, está a <span class="perigo">Cidadela de Obsidian</span>.
+
+Para onde você vai?
+
+  [ <a href="#taverna">Entrar na Taverna do Javali Caolho</a> ]
+  [ <a href="#ferreiro">Ir até a Forja do Ferreiro</a> ]
+  [ <a href="#floresta-entrada">Seguir para a Floresta Sombria</a> ]
+  [ <a href="#ruinas-entrada">Seguir para as Ruínas do Esquecimento</a> ]
+  [ <a href="#ponte">Ir direto para a Ponte da Cidadela</a> ]
+</pre>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ATO 2: FLORESTA SOMBRIA                                   -->
+    <!-- ========================================================= -->
+
+    <div id="floresta-entrada" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         FLORESTA SOMBRIA                          |
++-------------------------------------------------------------------+</span>
+      ^  ^  ^   ^  ^  ^   ^  ^  ^
+     /|\/|\/|\ /|\/|\/|\ /|\/|\/|\
+      |  |  |   |  |  |   |  |  |
+
+As árvores aqui são tão altas que tampam quase toda a luz. O chão
+é coberto de folhas secas. Mais à frente, você ouve um choro
+baixinho vindo de trás de um tronco caído.
+
+  [ <a href="#floresta-globin">Investigar o choro</a> ]
+  [ <a href="#floresta-funda">Ignorar e seguir mais fundo</a> ]
+  [ <a href="#vila">Voltar para a Vila de Cinzavale</a> ]
+</pre>
+    </div>
+
+    <div id="floresta-globin" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                        O MERCADOR PRESO                           |
++-------------------------------------------------------------------+</span>
+        o
+       /|\   "Socorro! Meu pé ficou preso!"
+       / \
+    ==========
+
+Um mercador magro está com a bota presa em uma armadilha de caça.
+Sua carroça está virada ao lado, cheia de frascos vazios.
+
+<span class="npc">MERCADOR:</span> "Por favor! Se me soltar, eu conto o segredo para
+atravessar a névoa da floresta!"
+
+  [ <a href="#floresta-ajudar">Ajudar o mercador a sair da armadilha</a> ]
+  [ <a href="#floresta-saquear">Pegar o que sobrou na carroça e ir embora</a> ]
+</pre>
+    </div>
+
+    <div id="floresta-ajudar" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                        O MERCADOR LIBERTO                         |
++-------------------------------------------------------------------+</span>
+
+Você força a armadilha de ferro até abri-la. O mercador se levanta
+mancando e suspira aliviado.
+
+<span class="npc">MERCADOR:</span> "Obrigado, de verdade! Quando chegar na bifurcação com
+a névoa densa, <span class="item">siga sempre para a ESQUERDA</span>. A direita leva ao
+ninho das aranhas gigantes. E tome, uma moeda de prata da sorte."
+
+  [ <a href="#floresta-nevoa">Seguir para a névoa da floresta</a> ]
+</pre>
+    </div>
+
+    <div id="floresta-saquear" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         CORAÇÃO DE PEDRA                          |
++-------------------------------------------------------------------+</span>
+
+Você ignora os pedidos dele e vasculha a carroça. Não há nada de
+valor, apenas um mapa rasgado. Enquanto você se afasta, o mercador
+olha para você com amargura.
+
+  [ <a href="#floresta-nevoa">Seguir em frente para a névoa</a> ]
+</pre>
+    </div>
+
+    <div id="floresta-funda" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         TRILHA ESQUECIDA                          |
++-------------------------------------------------------------------+</span>
+
+Você ignora o som e caminha por uma hora entre raízes retorcidas.
+Um lobo faminto rosna no escuro, mas você agita uma tocha improvisada
+e ele recua. Logo a névoa começa a engrossar.
+
+  [ <a href="#floresta-nevoa">Entrar na névoa</a> ]
+  [ <a href="#vila">Voltar para a Vila</a> ]
+</pre>
+    </div>
+
+    <div id="floresta-nevoa" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                        A BIFURCAÇÃO DA NÉVOA                      |
++-------------------------------------------------------------------+</span>
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      ( ESQUERDA )                  ( DIREITA )
+           \                            /
+            \                          /
+             \                        /
+
+A névoa é branca como leite. Você mal enxerga dois passos à frente.
+A trilha se divide em duas.
+
+  [ <a href="#floresta-espirito">Ir para a ESQUERDA</a> ]
+  [ <a href="#floresta-aranhas">Ir para a DIREITA</a> ]
+</pre>
+    </div>
+
+    <div id="floresta-aranhas" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                       NINHO DAS ARANHAS                           |
++-------------------------------------------------------------------+</span>
+      /\  (o_o)  /\
+     /  \/     \/  \
+    /   /\_____/\   \
+
+Você pisa em uma teia grossa como corda! Antes que possa reagir,
+uma aranha do tamanho de um cavalo desce do topo da árvore.
+
+<span class="perigo">Sua espada mal arranha a carapaça dela...</span>
+
+  [ <a href="#morte-aranha">Lutar até o fim</a> ]
+  [ <a href="#floresta-funda">Tentar correr de volta (se soltar da teia)</a> ]
+</pre>
+    </div>
+
+    <div id="morte-aranha" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                            GAME OVER                              |
++-------------------------------------------------------------------+</span>
+        _____
+      .'     '.
+     /  X   X  \
+    |     ^     |
+     \  '---'  /
+      '._____.'
+
+O veneno paralisa seus braços. A floresta reclama mais um viajante.
+
+  [ <a href="#inicio">Recomeçar a Aventura</a> ]
+</pre>
+    </div>
+
+    <div id="floresta-espirito" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                      CLAREIRA DO ESPÍRITO                         |
++-------------------------------------------------------------------+</span>
+          *   .   *
+       .    ( O )    .
+          *   |   *
+             / \
+         ~~~|___|~~~
+
+A névoa se dissipa e revela uma clareira iluminada por vaga-lumes.
+Flutuando sobre um lago de água cristalina está o Espírito da Luz.
+
+<span class="npc">ESPÍRITO:</span> "Mortal, você passou pela névoa sem se perder no ódio ou
+na pressa. Para enfrentar o Rei Negro, carregue a luz que ele perdeu."
+
+Um pequeno pingente dourado flutua até as suas mãos.
+
+<span class="item">[ITEM RARO OBTIDO: AMULETO DA LUZ]</span>
+
+  [ <a href="#vila">Seguir a trilha de volta para Cinzavale</a> ]
+  [ <a href="#ruinas-entrada">Ir direto para as Ruínas do Esquecimento</a> ]
+</pre>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ATO 3: RUÍNAS DO ESQUECIMENTO                             -->
+    <!-- ========================================================= -->
+
+    <div id="ruinas-entrada" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                      RUÍNAS DO ESQUECIMENTO                       |
++-------------------------------------------------------------------+</span>
+    ___     ___     ___     ___
+   |   |   |   |   |   |   |   |
+   |   |___|   |___|   |___|   |
+   |        [  PORTÃO  ]       |
+
+Colunas de mármore quebradas cercam um grande portão de bronze.
+Gravado na pedra há um enigma em letras antigas:
+
+   "Tudo devora: pássaros, feras, árvores e flores;
+    Morde o ferro, rói o aço, reduz montanhas a pó;
+    Mata reis, derruba cidades e faz ruir o mais alto pico."
+
+O portão tem três placas de pressão. Qual você aperta?
+
+  [ <a href="#ruinas-erro">Placa 1: O FOGO</a> ]
+  [ <a href="#ruinas-sala">Placa 2: O TEMPO</a> ]
+  [ <a href="#ruinas-erro">Placa 3: A FOME</a> ]
+  [ <a href="#vila">Voltar para Cinzavale</a> ]
+</pre>
+    </div>
+
+    <div id="ruinas-erro" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                         ARMADILHA ATIVADA                         |
++-------------------------------------------------------------------+</span>
+
+CLACK! Uma seta de pedra voa da parede e raspa no seu ombro!
+Você sangra um pouco, mas recua a tempo antes que a porta se feche.
+
+  [ <a href="#ruinas-entrada">Tentar outro enigma no portão</a> ]
+</pre>
+    </div>
+
+    <div id="ruinas-sala" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                        SALA DO ALTAR RÚNICO                       |
++-------------------------------------------------------------------+</span>
+            |
+           _|_
+          ( + )     <- Brilha com luz azul!
+           |||
+        ___|||___
+       /         \
+
+O portão se abre com um estrondo grave! No centro de um salão
+poeirento, cravada em um pedestal de pedra, está uma lâmina que
+emite um leve zumbido azul.
+
+Um esqueleto de armadura enferrujada se levanta ao lado do altar.
+<span class="perigo">"Ninguém toca na lâmina do meu senhor!"</span>
+
+  [ <a href="#ruinas-luta">Lutar contra o Guardião Esqueleto</a> ]
+  [ <a href="#ruinas-esquiva">Correr, arrancar a espada e fugir!</a> ]
+</pre>
+    </div>
+
+    <div id="ruinas-esquiva" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                        FUGA ARRISCADA                             |
++-------------------------------------------------------------------+</span>
+
+Você dá uma cambalhota por baixo do golpe do esqueleto, agarra o
+cabo frio da espada e puxa com toda a força!
+
+Ela sai da pedra com um clarão azul que empurra o esqueleto para
+trás, quebrando-o em vários ossos no chão!
+
+<span class="item">[ITEM RARO OBTIDO: ESPADA RÚNICA]</span>
+
+  [ <a href="#vila">Voltar para Cinzavale</a> ]
+  [ <a href="#ponte">Ir direto para a Ponte da Cidadela</a> ]
+</pre>
+    </div>
+
+    <div id="ruinas-luta" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                       VITÓRIA NAS RUÍNAS                          |
++-------------------------------------------------------------------+</span>
+
+Você defende os golpes pesados do esqueleto e, aproveitando uma
+brecha, acerta seu elmo. A criatura desmorona em uma pilha de ossos.
+
+Com o caminho livre, você retira a lâmina do pedestal.
+
+<span class="item">[ITEM RARO OBTIDO: ESPADA RÚNICA]</span>
+
+  [ <a href="#vila">Voltar para Cinzavale</a> ]
+  [ <a href="#ponte">Ir direto para a Ponte da Cidadela</a> ]
+</pre>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ATO 4: A CIDADELA DE OBSIDIAN E O FINAL                   -->
+    <!-- ========================================================= -->
+
+    <div id="ponte" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                      A PONTE DE OBSIDIAN                          |
++-------------------------------------------------------------------+</span>
+     /\
+    /  \    /\    <-- Cidadela do Rei Negro
+   |____|__/  \
+  ============|
+   ABISMO     |
+
+Uma ponte estreita atravessa um abismo sem fundo. Do outro lado,
+dois guardas com armaduras negras bloqueiam o portão.
+
+<span class="npc">GUARDA:</span> "PARE! Ninguém entra na Cidadela sem a senha dos corvos!"
+
+Como você reage?
+
+  [ <a href="#cidadela-entrada">Dizer: "CINZAS DO TRONO" (Se você sabe a senha)</a> ]
+  [ <a href="#ponte-luta">Atacar os guardas de surpresa!</a> ]
+  [ <a href="#vila">Voltar para Cinzavale</a> ]
+</pre>
+    </div>
+
+    <div id="ponte-luta" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                        COMBATE NA PONTE                           |
++-------------------------------------------------------------------+</span>
+
+O combate é brutal. Os guardas são treinados e empurram você
+perigosamente perto da borda do abismo. Com muito esforço, você
+consegue desarmar um e fazer o outro recuar para dentro do pátio.
+
+Você entra na cidadela ofegante e ferido.
+
+  [ <a href="#cidadela-entrada">Subir as escadas para a Sala do Trono</a> ]
+</pre>
+    </div>
+
+    <div id="cidadela-entrada" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                      SALA DO TRONO NEGRO                          |
++-------------------------------------------------------------------+</span>
+              /\
+         /\  /  \  /\
+        /  \/____\/  \
+        |   [____]   |
+        |   | () |   |     <- Rei Malakor
+        |___|____|___|
+
+O salão é gigantesco. No topo dos degraus está o Rei Malakor.
+Um cristal flutuante atrás dele pulsa com uma luz dourada abafada
+— é o Sol aprisionado.
+
+<span class="npc">MALAKOR:</span> "Mais um tolo achando que uma espada vai curar um reino
+morto. O que você trouxe para morrer aqui?"
+
+Escolha seu destino de acordo com o que você coletou:
+
+  [ <a href="#final-verdadeiro">Usar a ESPADA RÚNICA + AMULETO DA LUZ (Ambos)</a> ]
+  [ <a href="#final-heroico">Lutar apenas com a ESPADA RÚNICA</a> ]
+  [ <a href="#final-neutro">Usar apenas o AMULETO DA LUZ (Tentar dialogar)</a> ]
+  [ <a href="#final-ruim">Atacar com uma espada comum (Sem itens raros)</a> ]
+</pre>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FINAIS                                                    -->
+    <!-- ========================================================= -->
+
+    <div id="final-verdadeiro" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                  FINAL VERDADEIRO: O NOVO AMANHECER               |
++-------------------------------------------------------------------+</span>
+             \     |     /
+          '-.;;;;;.;;;;;.;-'
+         -==;;;( SOL );;;==-
+          .-';;;;;';;;;;';-.
+             /     |     \
+
+Ao empunhar a Espada Rúnica, o Amuleto da Luz dispara um raio que
+quebra a sombra que envolvia o coração de Malakor!
+
+O Rei cai de joelhos, voltando à sua forma humana pela primeira vez
+em vinte anos. Com seu último fôlego, ele agradece e liberta o cristal.
+
+O Sol volta a brilhar sobre Aethelgard. Seu nome será cantado nas
+tavernas por mil anos.
+
+           *** PARABÉNS! VOCÊ COMPLETOU 100% DA JORNADA ***
+
+  [ <a href="#inicio">Jogar Novamente desde o Início</a> ]
+</pre>
+    </div>
+
+    <div id="final-heroico" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                  FINAL HEROICO: O CAÇADOR DE REIS                 |
++-------------------------------------------------------------------+</span>
+
+A batalha faz o castelo tremer. Sua Espada Rúnica atravessa a
+armadura de Malakor! O Rei Negro se desfaz em cinzas e o cristal
+do Sol se estilhaça, devolvendo a luz ao reino.
+
+Aethelgard está salvo, embora o povo jamais saiba que o rei já foi
+um homem bom. Você parte ao pôr do sol como uma lenda.
+
+  [ <a href="#inicio">Jogar Novamente</a> ]
+</pre>
+    </div>
+
+    <div id="final-neutro" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                   FINAL NEUTRO: A TRÉGUA CINZENTA                 |
++-------------------------------------------------------------------+</span>
+
+A luz do Amuleto acalma a fúria do rei por alguns instantes.
+<span class="npc">MALAKOR:</span> "Faz anos que não sinto o calor do sol..."
+
+Ele não solta o cristal, mas abre os portões para que o povo de
+Cinzavale viva em paz sob sua sombra. Um final agridoce.
+
+  [ <a href="#inicio">Jogar Novamente</a> ]
+</pre>
+    </div>
+
+    <div id="final-ruim" class="pagina">
+<pre>
+<span class="titulo">+-------------------------------------------------------------------+
+|                    FINAL RUIM: A QUEDA DO HERÓI                   |
++-------------------------------------------------------------------+</span>
+
+Sua lâmina comum se parte ao meio no escudo negro de Malakor.
+Com um único gesto, o Rei derruba você no mármore frio.
+
+A escuridão avança sobre Cinzavale, e o Sol jamais volta a nascer.
+
+  [ <a href="#inicio">Tentar Novamente</a> ]
+</pre>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PÁGINA INICIAL (Sempre por último por causa da regra ~)   -->
+    <!-- ========================================================= -->
+
+    <div id="inicio" class="pagina">
+<pre>
+<span class="titulo">
+   ____ ___ _   _ _____    ___     ___    _     _____ 
+  / ___|_ _| \ | |__  /   / \ \   / / \  | |   | ____|
+ | |    | ||  \| | / /   / _ \ \ / / _ \ | |   |  _|  
+ | |___ | || |\  |/ /_  / ___ \ V / ___ \| |___| |___ 
+  \____|___|_| \_/____|/_/   \_\_/_/   \_\_____|_____|
+</span>
+          [ UMA AVENTURA EM ASCII - HTML PURO ]
+
+O Reino de Aethelgard mergulhou na penumbra desde que o Rei
+Malakor aprisionou a luz do Sol no topo da Cidadela de Obsidian.
+
+Você é um viajante recém-chegado à pequena vila de Cinzavale,
+o último refúgio livre da região. Sua bolsa tem apenas algumas
+moedas de cobre, um mapa velho e uma espada enferrujada.
+
+O destino do reino está nas suas mãos.
+
+               [ <a href="#vila">>> INICIAR A JORNADA <<</a> ]
+</pre>
+    </div>
+
+</body>
+</html>
